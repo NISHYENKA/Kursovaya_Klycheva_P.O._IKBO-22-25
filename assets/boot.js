@@ -1,0 +1,1 @@
+const s=document.createElement('script');if(location.protocol==='file:'){s.src='assets/offline.js'}else{s.type='module';s.src='assets/main.js'}document.body.append(s);
