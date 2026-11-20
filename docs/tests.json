@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "base": "http://127.0.0.1:8765/",
+  "results": [
+    {
+      "browser": "Edge",
+      "result": "PASS",
+      "pages": 7,
+      "widths": [
+        320,
+        390,
+        540,
+        768,
+        820,
+        1024,
+        1280,
+        1920
+      ],
+      "finderCases": 9,
+      "detailCases": 6,
+      "errors": [],
+      "version": "158.0.4370.45"
+    },
+    {
+      "browser": "Firefox",
+      "result": "PASS",
+      "pages": 7,
+      "widths": [
+        320,
+        390,
+        540,
+        768,
+        820,
+        1024,
+        1280,
+        1920
+      ],
+      "finderCases": 9,
+      "detailCases": 6,
+      "errors": [],
+      "version": "153.0"
+    }
+  ]
+}

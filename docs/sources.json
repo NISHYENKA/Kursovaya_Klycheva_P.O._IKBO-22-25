@@ -1,0 +1,41 @@
+{
+  "checked_on": "2026-12-01",
+  "method": "Проверены доступные веб-инструменту тексты официальных страниц. Интерактивные сценарии аналогов не прогонялись в браузере; выводы относятся к опубликованным элементам и описаниям интерфейса.",
+  "analogs": [
+    {
+      "organization": "CHANEL",
+      "title": "Women's Perfume & Fragrance",
+      "url": "https://www.chanel.com/us/fragrance/women/c/7x1x1/",
+      "observed": ["Фильтры по коллекции, категории, семейству аромата и формату", "Сброс фильтров Clear All и счётчик результатов", "Карточки товаров с изображениями, названиями и переходами к подробностям", "Действия Add to wishlist и Add to bag"],
+      "design_inference": "Для учебного ресурса полезны фильтрация по семейству, явный сброс параметров и сохранение понравившихся композиций. Торговые функции не обязательны для информационного каталога.",
+      "limitation": "Не оценивались скорость, качество мобильной версии и фактическая работа корзины."
+    },
+    {
+      "organization": "Jo Malone London",
+      "title": "Scent Finder",
+      "url": "https://www.jomalone.eu/scent-finder",
+      "observed": ["Отдельный инструмент подбора аромата", "Элементы Start и Retake Quiz", "Описание подбора по предпочтениям пользователя"],
+      "design_inference": "Короткая анкета может служить самостоятельным входом в каталог для посетителя, который не знает названий ароматов.",
+      "limitation": "Рекомендательный алгоритм бренда не исследован и не воспроизводится."
+    },
+    {
+      "organization": "Jo Malone London",
+      "title": "Scent Pairing & Fragrance Layering",
+      "url": "https://www.jomalone.com/find-your-scent-pairing",
+      "observed": ["Выбор сценария For me или For my home", "Вопрос о наличии любимого аромата", "Последовательный выбор первого и дополняющего ароматов", "Кнопки перехода Back и Next"],
+      "design_inference": "Последовательные шаги и возможность вернуться помогают разделить сложный выбор. Для курсовой достаточно прозрачного подбора по выбранным признакам без заявления об объективной совместимости запахов.",
+      "limitation": "Это второй функциональный раздел того же аналога Jo Malone, а не третий независимый сайт."
+    }
+  ],
+  "technical_sources": [
+    {"author": "WHATWG", "title": "HTML Living Standard", "url": "https://html.spec.whatwg.org/multipage/", "supports": "Семантическая структура HTML-документов, элементы и формы", "year": "обновляемый электронный ресурс"},
+    {"author": "MDN contributors", "title": "Using media queries", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using", "supports": "Применение стилей по характеристикам области просмотра и пользовательским предпочтениям", "year": "обновляемый электронный ресурс"},
+    {"author": "MDN contributors", "title": "JavaScript modules", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules", "supports": "Разделение JavaScript на модули, import и export", "year": "обновляемый электронный ресурс"},
+    {"author": "MDN contributors", "title": "Window: localStorage property", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage", "supports": "Хранение строковых данных для origin между сеансами; ограничения и исключения localStorage", "year": "обновляемый электронный ресурс"},
+    {"author": "BEM", "title": "Quick Start / Methodology", "url": "https://en.bem.info/methodology/quick-start/", "supports": "Понятия блока, элемента и модификатора и правила организации интерфейса", "year": "обновляемый электронный ресурс"},
+    {"author": "inuitcss contributors", "title": "inuitcss — README", "url": "https://github.com/inuitcss/inuitcss", "supports": "Первичный пример организации CSS по слоям settings, tools, generic, elements, objects, components, utilities; использовать как источник архитектуры, не утверждать, что библиотека установлена в проекте", "year": "обновляемый электронный ресурс"}
+  ],
+  "additional_primary_source": {"author": "CSS Wizardry", "title": "itcss", "url": "https://itcss.io/", "supports": "Авторская страница ITCSS; доступный текст очень краток, для подробного описания слоёв лучше использовать README inuitcss"},
+  "bibliography_note": "Для всех веб-источников указать дату обращения 01.12.2026. Не придумывать год публикации обновляемой страницы. Не включать цены и ассортимент аналогов как постоянные факты.",
+  "content_policy": "Названия, цены, ноты и изображения авторских учебных композиций должны быть обозначены как демонстрационные данные. Не представлять их как характеристики реальной продукции CHANEL или Jo Malone."
+}
