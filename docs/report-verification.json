@@ -1,0 +1,29 @@
+{
+  "checked_on": "2026-12-01",
+  "pages": 28,
+  "font_characters": {
+    "TimesNewRomanPSMT": 31149,
+    "TimesNewRomanPS-BoldMT": 1160
+  },
+  "sizes_characters": {
+    "14": 29630,
+    "12": 2679
+  },
+  "tables": 9,
+  "figures": 9,
+  "sources": 8,
+  "toc_entries_verified": 27,
+  "paper": "A4",
+  "margins_cm": [
+    3,
+    1.5,
+    2,
+    2
+  ],
+  "result": "PASS",
+  "sha256": {
+    "Клычева_ИКБО-22-25.docx": "15d740fbea817fbd3f2bc88d1fc06e2404b5094101bc381716beaa795290b07f",
+    "Клычева_ИКБО-22-25.pdf": "37ac4a2c1ff34cd4fa283989a1e2796908bf7a3d82ebe7fff2a9f6541e6ed4b9",
+    "Клычева_бланк_отзыва.docx": "7fa8cfb92e9490a266401d0c46ce3e8ff6fe1b7b5ad4235177d8df7da379dd37"
+  }
+}
