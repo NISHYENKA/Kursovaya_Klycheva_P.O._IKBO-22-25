@@ -85,6 +85,7 @@ const $ = selector => document.querySelector(selector);
 const stored = read('eclat-favorites', []);
 let favorites = new Set(Array.isArray(stored) ? stored.filter(id => perfumes.some(p => p.id === id)) : []);
 let toastTimer;
+let selectedScents = [];
 function notify(message) {
   const toast = $('.toast');
   toast.textContent = message;
@@ -99,9 +100,51 @@ function saveButton(p) {
 function card(p) {
   return `<article class="card"><div class="card__visual"><a href="perfume.html?id=${p.id}" aria-label="Подробнее о ${p.name}"><img src="assets/${p.id}.svg" alt="Авторский флакон ${p.name}" width="400" height="460" loading="lazy"></a>${saveButton(p)}</div><div class="card__body"><span class="card__family">${p.family}</span><h3><a href="perfume.html?id=${p.id}">${p.name}</a></h3><p>${p.notes}</p></div></article>`;
 }
+function comparison(list) {
+  const panel = $('#scent-comparison');
+  panel.hidden = list.length < 2;
+  if (panel.hidden) {
+    panel.replaceChildren();
+    selectedScents = [];
+    return;
+  }
+  selectedScents = selectedScents.filter(id => list.some(p => p.id === id));
+  for (const p of list) {
+    if (selectedScents.length === 2) break;
+    if (!selectedScents.includes(p.id)) selectedScents.push(p.id);
+  }
+  panel.innerHTML = `<h2>Сравнить ароматы</h2><div class="scent-comparison__choices">${selectedScents.map((id,i) =>
+    `<label>${i === 0 ? 'Первый аромат' : 'Второй аромат'}<select data-comparison-index="${i}">${list.map(p =>
+      `<option value="${p.id}" ${p.id === id ? 'selected' : ''} ${selectedScents[1-i] === p.id ? 'disabled' : ''}>${p.name}</option>`).join('')}</select></label>`
+  ).join('')}</div><div id="scent-comparison-result" aria-live="polite"></div>`;
+  refreshComparison();
+  panel.onchange = event => {
+    const field = event.target.closest('select[data-comparison-index]');
+    if (!field) return;
+    selectedScents[Number(field.dataset.comparisonIndex)] = field.value;
+    for (const select of panel.querySelectorAll('select')) {
+      const other = selectedScents[1-Number(select.dataset.comparisonIndex)];
+      for (const option of select.options) option.disabled = option.value === other;
+    }
+    refreshComparison();
+  };
+}
+
+function refreshComparison() {
+  const result = $('#scent-comparison-result');
+  const pair = selectedScents.map(id => perfumes.find(p => p.id === id));
+  const layers = [['top','Начало'], ['heart','Сердце'], ['base','База']];
+  const notes = p => new Set(layers.flatMap(([key]) => p[key].split(',').map(note => note.trim().toLocaleLowerCase('ru'))));
+  const shared = [...notes(pair[0])].filter(note => notes(pair[1]).has(note));
+  result.innerHTML = `<table class="note-compare"><thead><tr><th scope="col">Уровень</th>${pair.map(p => `<th scope="col">${p.name}</th>`).join('')}</tr></thead>
+  <tbody>${layers.map(([key,label]) => `<tr><th scope="row">${label}</th>${pair.map(p => `<td>${p[key].split(',').map(note => shared.includes(note.trim().toLocaleLowerCase('ru')) ? `<mark>${note.trim()}</mark>` : note.trim()).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p>${shared.length ? 'Общие ноты: '+shared.join(', ') : 'Общих нот в описаниях нет.'}</p>`;
+}
+
 function renderFavorites() {
   if (!$('#favorites')) return;
   const list = perfumes.filter(p => favorites.has(p.id));
+  comparison(list);
   $('#favorite-count').textContent = `Сохранено композиций: ${list.length}`;
   $('#favorites').innerHTML = list.length ? list.map(card).join('') : '<div class="empty"><h2>Пока здесь чистый лист</h2><p>Нажми на сердечко у понравившейся композиции.</p><a class="button" href="catalog.html">Заглянуть в коллекцию ↗</a></div>';
 }
@@ -159,20 +202,47 @@ if ($('#detail')) {
   if (!p) $('#detail').innerHTML = '<div class="empty"><h1>Композиция не найдена</h1><p>Выбери аромат из коллекции.</p><a class="button" href="catalog.html">Открыть коллекцию</a></div>';
   else {
     document.title = `${p.name} — Éclat`;
-    $('#detail').innerHTML = `<article class="detail"><div class="detail__art"><img src="assets/${p.id}.svg" alt="Авторский флакон ${p.name}" width="400" height="460"></div><div><p class="eyebrow">${p.family} / Коллекция Éclat</p><h1>${p.name}</h1><p class="lead">${p.description}</p><div class="detail__notes"><div><strong>НАЧАЛО</strong><span>${p.top}</span></div><div><strong>СЕРДЦЕ</strong><span>${p.heart}</span></div><div><strong>БАЗА</strong><span>${p.base}</span></div></div><p>Настроение: ${p.mood.toLowerCase()} · ${p.occasion === 'день' ? 'на каждый день' : 'для вечера'}</p><div style="position:relative;min-height:60px;padding:12px 0 0 62px">${saveButton(p)}<span>Сохранить в личную подборку</span></div><p class="muted"><small>Авторская демонстрационная композиция. Описание передаёт задуманный образ, а не состав реального товара.</small></p></div></article>`;
+    $('#detail').innerHTML = `<article class="detail"><div class="detail__art"><img src="assets/${p.id}.svg" alt="Авторский флакон ${p.name}" width="400" height="460"></div><div><p class="eyebrow">${p.family} / Коллекция Éclat</p><h1>${p.name}</h1><p class="lead">${p.description}</p><div class="detail__notes note-pyramid" aria-label="Пирамида нот"><details open><summary>Начало</summary><p>${p.top}</p></details><details><summary>Сердце</summary><p>${p.heart}</p></details><details><summary>База</summary><p>${p.base}</p></details></div><p>Настроение: ${p.mood.toLowerCase()} · ${p.occasion === 'день' ? 'на каждый день' : 'для вечера'}</p><div style="position:relative;min-height:60px;padding:12px 0 0 62px">${saveButton(p)}<span>Сохранить в личную подборку</span></div><p class="muted"><small>Авторская демонстрационная композиция. Описание передаёт задуманный образ, а не состав реального товара.</small></p></div></article>`;
   }
 }
 if ($('#finder')) {
   const form = $('#finder');
+  const [moods, occasions] = form.querySelectorAll('fieldset');
+  const next = $('#finder-next');
+  const back = $('#finder-back');
+  const submit = form.querySelector('[type=submit]');
+  const progress = $('#finder-step');
+  const output = $('#recommendation');
+  function setStep(second, moveFocus = false) {
+    moods.hidden = second;
+    occasions.hidden = !second;
+    next.hidden = second;
+    back.hidden = submit.hidden = !second;
+    progress.textContent = second ? 'Вопрос 2 из 2' : 'Вопрос 1 из 2';
+    if (moveFocus) (second ? occasions : moods).querySelector('input').focus();
+  }
+  next.addEventListener('click', () => {
+    if (!form.elements.mood.value) {
+      moods.querySelector('input').reportValidity();
+      return;
+    }
+    setStep(true, true);
+  });
+  back.addEventListener('click', () => setStep(false, true));
+  setStep(false);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const mood = form.elements.mood.value;
     const occasion = form.elements.occasion.value;
+    if (!mood || !occasion) return;
     const ranked = perfumes.map(p => ({ p, score: (p.mood === mood ? 2 : 0) + (p.occasion === occasion ? 1 : 0) })).sort((a,b) => b.score - a.score);
     const best = ranked.filter(x => x.score === ranked[0].score);
-    $('#recommendation').innerHTML = `<h2>Тебе может понравиться</h2><p>Совпадение по выбранному настроению${occasion === 'любой' ? '' : ' и приоритету времени дня'}. Это подсказка для знакомства с коллекцией.</p><div class="grid">${best.map(x => card(x.p)).join('')}</div>`;
+    output.innerHTML = `<h2>Тебе может понравиться</h2><p>Совпадение по выбранному настроению${occasion === 'любой' ? '' : ' и приоритету времени дня'}. Это подсказка для знакомства с коллекцией.</p><div class="grid">${best.map(x => card(x.p)).join('')}</div>`;
   });
-  form.addEventListener('reset', () => { $('#recommendation').replaceChildren(); });
+  form.addEventListener('reset', () => {
+    output.replaceChildren();
+    setStep(false);
+  });
 }
 renderFavorites();
 })();
